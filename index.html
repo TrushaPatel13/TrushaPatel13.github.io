@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trusha Patel — ERP & Data Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white:   #FFFFFF;
+      --off:     #FAFAFA;
+      --light:   #F3F3F3;
+      --mid:     #E8E8E8;
+      --muted:   #999999;
+      --sub:     #555555;
+      --ink:     #111111;
+      --accent:  #111111;
+      --rule:    #E2E2E2;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--ink); font-size: 16px; line-height: 1.6; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 3rem; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+    .nav-logo { font-family: 'Instrument Serif', serif; font-size: 1.1rem; color: var(--ink); letter-spacing: 0.01em; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.8rem; font-weight: 400; color: var(--muted); transition: color 0.18s; letter-spacing: 0.05em; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 3rem 5rem; background: var(--white); border-bottom: 1px solid var(--rule); }
+    .hero-inner { max-width: 1040px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .hero-left { }
+    .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.6rem; }
+    .hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(2.8rem, 5vw, 4.4rem); line-height: 1.1; color: var(--ink); margin-bottom: 1.6rem; font-weight: 400; }
+    .hero h1 em { font-style: italic; }
+    .hero-sub { font-size: 0.975rem; font-weight: 300; color: var(--sub); max-width: 420px; margin-bottom: 2.5rem; line-height: 1.85; }
+    .hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.65rem 1.5rem; font-size: 0.82rem; font-weight: 500; text-decoration: none; transition: all 0.18s; letter-spacing: 0.02em; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #333; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--mid); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .hero-right { border-left: 1px solid var(--rule); padding-left: 4rem; }
+    .hero-stat-list { list-style: none; }
+    .hero-stat-list li { display: flex; justify-content: space-between; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .hero-stat-list li:first-child { border-top: 1px solid var(--rule); }
+    .stat-label-text { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+    .stat-value { font-family: 'Instrument Serif', serif; font-size: 1.5rem; color: var(--ink); font-weight: 400; }
+
+    /* SECTIONS */
+    section { padding: 6rem 3rem; }
+    .section-inner { max-width: 1040px; margin: 0 auto; }
+    .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 3rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+    .section-num { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+    .section-title { font-family: 'Instrument Serif', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink); font-weight: 400; }
+    .section-desc { font-size: 0.95rem; font-weight: 300; color: var(--sub); max-width: 520px; margin-bottom: 3rem; line-height: 1.85; margin-top: -1.5rem; }
+
+    /* ABOUT */
+    #about { background: var(--off); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .about-text p { font-size: 0.95rem; line-height: 1.9; color: var(--sub); margin-bottom: 1.2rem; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .skill-group-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .skill-tag { background: var(--white); color: var(--sub); font-size: 0.75rem; padding: 0.2rem 0.6rem; border: 1px solid var(--rule); }
+
+    /* PROJECTS */
+    #projects { background: var(--white); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+    .project-card { padding: 2rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 0.6rem; transition: background 0.18s; }
+    .project-card:hover { background: var(--off); }
+    .project-category { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .project-card h3 { font-family: 'Instrument Serif', serif; font-size: 1.15rem; color: var(--ink); line-height: 1.3; font-weight: 400; }
+    .project-card p { font-size: 0.855rem; color: var(--sub); line-height: 1.75; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.25rem; }
+    .project-tag { background: var(--light); color: var(--sub); font-size: 0.68rem; padding: 0.15rem 0.5rem; border: 1px solid var(--rule); font-family: 'JetBrains Mono', monospace; }
+    .impact-badge { display: inline-flex; align-items: center; font-size: 0.7rem; color: var(--ink); font-weight: 500; font-family: 'JetBrains Mono', monospace; width: fit-content; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--off); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .timeline { display: flex; flex-direction: column; }
+    .timeline-item { display: grid; grid-template-columns: 160px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--rule); }
+    .timeline-item:first-child { border-top: 1px solid var(--rule); }
+    .timeline-date { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted); line-height: 1.7; padding-top: 0.1rem; }
+    .timeline-body h3 { font-family: 'Instrument Serif', serif; font-size: 1.15rem; color: var(--ink); margin-bottom: 0.15rem; font-weight: 400; }
+    .timeline-company { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.85rem; font-style: italic; }
+    .timeline-body ul { padding-left: 1rem; }
+    .timeline-body ul li { font-size: 0.875rem; color: var(--sub); line-height: 1.8; margin-bottom: 0.3rem; }
+
+    /* EDUCATION */
+    #education { background: var(--white); }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+    .edu-card { padding: 2.25rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .edu-year { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 0.65rem; }
+    .edu-card h3 { font-family: 'Instrument Serif', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.2rem; font-weight: 400; line-height: 1.3; }
+    .edu-uni { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; font-style: italic; }
+    .edu-card p { font-size: 0.83rem; color: var(--sub); line-height: 1.7; }
+    .grade-badge { display: inline-block; border: 1px solid var(--rule); color: var(--ink); font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; padding: 0.18rem 0.55rem; margin-top: 0.65rem; }
+
+    /* CONTACT */
+    #contact { background: var(--ink); }
+    #contact .section-inner { max-width: 1040px; }
+    #contact .section-header { border-color: rgba(255,255,255,0.1); }
+    #contact .section-num { color: rgba(255,255,255,0.25); }
+    #contact .section-title { color: #fff; }
+    #contact .section-desc { color: rgba(255,255,255,0.5); }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-contact-primary { background: #fff; color: var(--ink); padding: 0.65rem 1.5rem; font-size: 0.82rem; font-weight: 500; text-decoration: none; transition: background 0.18s; }
+    .btn-contact-primary:hover { background: #e5e5e5; }
+    .btn-contact-outline { background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); padding: 0.65rem 1.5rem; font-size: 0.82rem; font-weight: 400; text-decoration: none; transition: border-color 0.18s; }
+    .btn-contact-outline:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+    /* FOOTER */
+    footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.25); text-align: center; padding: 1.75rem; font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; }
+
+    /* RESPONSIVE */
+    @media (max-width: 760px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      section { padding: 4rem 1.25rem; }
+      .hero { padding: 7rem 1.25rem 4rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-right { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 2rem; }
+      .about-grid, .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Trusha Patel</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="hero-eyebrow">ERP · Data · Process · Mannheim, DE</p>
+      <h1>Making data work<br/>for <em>people</em> and<br/>businesses.</h1>
+      <p class="hero-sub">ERP Developer and Data professional with experience at John Deere and SI Group. I turn complex operations into clean pipelines, reliable dashboards, and automation that sticks.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="mailto:Trushap.205@gmail.com" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <ul class="hero-stat-list">
+        <li>
+          <span class="stat-label-text">Years of experience</span>
+          <span class="stat-value">4+</span>
+        </li>
+        <li>
+          <span class="stat-label-text">Odoo modules built</span>
+          <span class="stat-value">7+</span>
+        </li>
+        <li>
+          <span class="stat-label-text">Manual effort reduced</span>
+          <span class="stat-value">40%</span>
+        </li>
+        <li>
+          <span class="stat-label-text">AI invoice accuracy</span>
+          <span class="stat-value">87%</span>
+        </li>
+        <li>
+          <span class="stat-label-text">Master thesis grade</span>
+          <span class="stat-value">1.3</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I bridge the gap between complex business operations and the systems that support them. Whether rolling out an end-to-end Odoo ERP, building a live KPI platform in Python, or automating invoice processing with AI — I work from requirements through to go-live.</p>
+        <p>At John Deere I built BI pipelines and time series forecasting models in Python and PySpark on Databricks. At SI Group I led a full Odoo rollout across Sales, Procurement, Inventory, Warehousing and Invoicing — including custom modules, approval workflows, and AI-based document automation.</p>
+        <p>M.Sc. International Economics & Management (Data Science in Economics) from Paderborn University. Open to Data Analyst, Business Analyst, and ERP roles in the Rhine-Neckar region.</p>
+      </div>
+      <div>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <p class="skill-group-label">Data & Analytics</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">R</span>
+              <span class="skill-tag">pandas</span><span class="skill-tag">PySpark</span>
+              <span class="skill-tag">ETL</span><span class="skill-tag">Databricks</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">BI & Automation</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span>
+              <span class="skill-tag">Power Automate</span><span class="skill-tag">Power Apps</span>
+              <span class="skill-tag">Adaptive Cards</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">ERP & Systems</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Odoo 16</span><span class="skill-tag">Dynamics 365</span>
+              <span class="skill-tag">Business Central</span><span class="skill-tag">REST APIs</span>
+              <span class="skill-tag">BPMN</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <p class="skill-group-label">ML & Modelling</p>
+            <div class="skill-tags">
+              <span class="skill-tag">ARIMA/GARCH</span><span class="skill-tag">XGBoost</span>
+              <span class="skill-tag">scikit-learn</span><span class="skill-tag">LSTM</span>
+              <span class="skill-tag">Time Series</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <p class="project-category">AI · Power Automate · ERP</p>
+        <h3>AI-Based Invoice Processing & KPI Tracking</h3>
+        <p>Automated invoice data extraction using AI Builder, feeding structured data into an ERP feature tracking pipeline. Eliminated manual document handling end-to-end.</p>
+        <div class="impact-badge">→ 87% accuracy · 40% less manual effort</div>
+        <div class="project-tags"><span class="project-tag">AI Builder</span><span class="project-tag">Power Automate</span><span class="project-tag">Python</span><span class="project-tag">ERP</span></div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-category">Python · PostgreSQL · Cloud</p>
+        <h3>KPI Centralization Platform</h3>
+        <p>Python-backed KPI tracking app with cloud database, role-based access, and time-based filtering — enabling standardized, real-time performance visibility across distributed teams.</p>
+        <div class="impact-badge">→ Cross-country accessibility</div>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Flask</span><span class="project-tag">PostgreSQL</span><span class="project-tag">Cloud</span></div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-category">Odoo 16 · Python · ORM</p>
+        <h3>Custom Odoo 16 ERP Modules</h3>
+        <p>Developed and deployed 7+ custom Odoo modules: Data Quality Check, Project Tracker, Fleet Management, Project Approval & Document Creation, and external API sync.</p>
+        <div class="project-tags"><span class="project-tag">Odoo 16</span><span class="project-tag">Python</span><span class="project-tag">ORM</span><span class="project-tag">XML</span><span class="project-tag">REST API</span></div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-category">Power Automate · Power BI · Excel</p>
+        <h3>Automated Reporting Pipeline — John Deere</h3>
+        <p>Full Power Automate pipeline extracting Microsoft Planner data into Excel every 10 minutes, feeding real-time KPI dashboards. Eliminated manual reporting entirely.</p>
+        <div class="impact-badge">→ Near real-time analytics at scale</div>
+        <div class="project-tags"><span class="project-tag">Power Automate</span><span class="project-tag">Power BI</span><span class="project-tag">Excel</span><span class="project-tag">MS Planner</span></div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-category">Python · Time Series · Databricks</p>
+        <h3>Finance Market Share Forecasting</h3>
+        <p>Master thesis at John Deere: ARIMA and regression-based time series models in Python + PySpark on Databricks to predict dealer finance market share with high accuracy.</p>
+        <div class="impact-badge">→ Grade 1.3 — top predictive accuracy</div>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">ARIMA</span><span class="project-tag">Databricks</span><span class="project-tag">PySpark</span></div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-category">R · Financial Modelling</p>
+        <h3>Value-at-Risk Forecasting (DCC-GARCH)</h3>
+        <p>Portfolio VaR model for four financial stocks using the DCC-GARCH model in R. Demonstrated increasing risk without proportional returns with actionable portfolio insights.</p>
+        <div class="project-tags"><span class="project-tag">R</span><span class="project-tag">GARCH</span><span class="project-tag">Financial Risk</span><span class="project-tag">Statistics</span></div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-category">Power Apps · Power BI · SharePoint</p>
+        <h3>Real-Time Survey Analytics</h3>
+        <p>End-to-end survey data solution: Adaptive Cards for collection, SharePoint for storage, Power BI for live dashboarding — improving feedback speed and accessibility.</p>
+        <div class="project-tags"><span class="project-tag">Power Apps</span><span class="project-tag">Adaptive Cards</span><span class="project-tag">SharePoint</span><span class="project-tag">Power BI</span></div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-category">Excel VBA · Power Automate · Teams</p>
+        <h3>Webhook API Integration from Excel VBA</h3>
+        <p>Webhook-based system sending structured form data from Excel VBA into Power Automate, generating Adaptive Cards in Microsoft Teams for streamlined communication.</p>
+        <div class="project-tags"><span class="project-tag">VBA</span><span class="project-tag">Power Automate</span><span class="project-tag">Teams</span><span class="project-tag">Webhook</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">Oct 2024 – Present<br/>Mannheim, DE</div>
+        <div class="timeline-body">
+          <h3>ERP Developer / Process Manager</h3>
+          <p class="timeline-company">SI Group GmbH</p>
+          <ul>
+            <li>Led full Odoo ERP rollout across Sales, Purchase, Inventory, Warehousing, and Invoicing</li>
+            <li>Developed Python-based KPI tracking applications with cloud database and real-time dashboards</li>
+            <li>Automated invoice processing with AI Builder — 87% accuracy, ~40% reduction in manual effort</li>
+            <li>Designed and integrated custom Odoo modules (data quality, fleet, project approval, API sync)</li>
+            <li>Built Power BI dashboards supporting strategic decision-making for senior leadership</li>
+            <li>Defined validation rules, approval workflows, and process controls across ERP environment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Apr 2023 – Mar 2024<br/>Walldorf, DE</div>
+        <div class="timeline-body">
+          <h3>Intern — Data & Analytics / Digitalization / Master Thesis</h3>
+          <p class="timeline-company">John Deere GmbH & Co. KG</p>
+          <ul>
+            <li>Designed ARIMA & regression time series models in Python + PySpark on Databricks — Grade 1.3</li>
+            <li>Automated MS Planner data extraction via Power Automate feeding real-time Power BI dashboards</li>
+            <li>Built Adaptive Cards, Power Apps, and Word file automation workflows for digitising surveys</li>
+            <li>Worked across three streams: Master Thesis, Marketing/ERP Support, and Digitalization BI</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2022 – Oct 2022<br/>India</div>
+        <div class="timeline-body">
+          <h3>Intern — Data Reviewer</h3>
+          <p class="timeline-company">NamaSYS</p>
+          <ul>
+            <li>Analysed large datasets for quality, integrity, and consistency</li>
+            <li>Developed data validation processes and transformation techniques</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jun 2018 – Oct 2018<br/>India</div>
+        <div class="timeline-body">
+          <h3>Assistant Manager</h3>
+          <p class="timeline-company">Kotak Mahindra Bank</p>
+          <ul>
+            <li>Designed targeted sales strategies using customer and market data analytics</li>
+            <li>Leveraged CRM systems to improve customer engagement and retention</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <p class="edu-year">2019 – 2024</p>
+        <h3>M.Sc. International Economics & Management</h3>
+        <p class="edu-uni">Paderborn University, Germany</p>
+        <p>Specialisation: Data Science in Economics. Key subjects: Advanced Time Series Analysis & Forecasting, Financial Econometrics & Quantitative Risk Management, Statistical Learning with R & Python.</p>
+        <p style="margin-top:0.5rem; font-size:0.78rem; color:#999; font-style:italic;">Thesis: Modeling, Analyzing and Forecasting of Finance Market Share</p>
+        <span class="grade-badge">Overall 2.2 · Thesis 1.3</span>
+      </div>
+      <div class="edu-card">
+        <p class="edu-year">2015 – 2018</p>
+        <h3>B.B.A. in Financial Management</h3>
+        <p class="edu-uni">Navrachana University, India</p>
+        <p>Key subjects: Quantitative Techniques, Financial & Portfolio Management, Business Research Methods.</p>
+        <span class="grade-badge">Grade 2.62</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <p class="section-desc" style="color:rgba(255,255,255,0.5);">Open to Data Analyst, Business Analyst, and ERP/Process roles in the Mannheim / Heidelberg area.</p>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/LinkedIn_Trusha" class="btn-contact-primary">LinkedIn</a>
+      <a href="mailto:Trushap.205@gmail.com" class="btn-contact-outline">Trushap.205@gmail.com</a>
+      <a href="https://github.com/Github_Trusha" class="btn-contact-outline">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Trusha Patel &nbsp;·&nbsp; Mannheim, Germany &nbsp;·&nbsp; ERP · Data · Process</footer>
+
+</body>
+</html>
